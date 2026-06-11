@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Big Peat — Seriously Committed to Smoke</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Barlow+Semi+Condensed:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/assets/character.png">
+</head>
+<body>
+  <div id="app" style="position: relative; min-height: 100vh; overflow-x: hidden;">
+    
+    <!-- Vignette overlay + noise -->
+    <div class="noise-vignette"></div>
+
+    <!-- ================= DRIFTING SMOKE BACKGROUND ================= -->
+    <div class="smoke-background-container">
+      <img src="/assets/smoke-fog.png" alt="" class="smoke-bg smoke-fog-1">
+      <img src="/assets/smoke-wisp.png" alt="" class="smoke-bg smoke-wisp-1">
+      <img src="/assets/smoke-cloud.png" alt="" class="smoke-bg smoke-cloud-1">
+      <img src="/assets/smoke-cloud.png" alt="" class="smoke-bg smoke-cloud-2">
+      <img src="/assets/smoke-cloud.png" alt="" class="smoke-bg smoke-cloud-3">
+      <img src="/assets/smoke-wisp.png" alt="" class="smoke-bg smoke-wisp-2">
+      <img src="/assets/smoke-haze.webp" alt="" class="smoke-bg smoke-haze-1">
+      <img src="/assets/smoke-cloud.png" alt="" class="smoke-bg smoke-cloud-4">
+      <img src="/assets/smoke-fog.png" alt="" class="smoke-bg smoke-fog-2">
+    </div>
+
+    <!-- ================= TOP BAR ================= -->
+    <header class="main-header">
+      <div class="header-container">
+        <a href="#" class="logo-link">
+          <img src="/assets/logo.png" alt="Big Peat Logo" class="brand-logo">
+        </a>
+        <nav class="nav-menu">
+          <a href="#range" class="nav-item active">The Range</a>
+          <a href="#serves" class="nav-item">Serves</a>
+          <a href="#tour" class="nav-item">World Tour</a>
+          <a href="#awards" class="nav-item">Awards</a>
+          <a href="#news" class="nav-item">News</a>
+          <a href="#" class="shop-btn">Shop</a>
+        </nav>
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero-section">
+      <div class="hero-subtitle">Douglas Laing's &middot; Islay Single Malts</div>
+      <div class="hero-image-wrapper">
+        <div class="hero-glow"></div>
+        <img src="/assets/hero-smoke.png" alt="Big Peat — Seriously Committed to Smoke" class="hero-smoke-img">
+      </div>
+
+      <!-- Spec Icons -->
+      <div class="specs-grid">
+        <div class="spec-item">
+          <img src="/assets/icon-glass.svg" alt="" class="spec-icon">
+          <span class="spec-text">Bottled at 46% ABV</span>
+        </div>
+        <div class="spec-item">
+          <img src="/assets/icon-drop.svg" alt="" class="spec-icon">
+          <span class="spec-text">No colouring or chill-filtration</span>
+        </div>
+        <div class="spec-item">
+          <img src="/assets/icon-smoke.svg" alt="" class="spec-icon">
+          <span class="spec-text">A rather punchy 40ppm</span>
+        </div>
+        <div class="spec-item">
+          <img src="/assets/icon-cask.svg" alt="" class="spec-icon">
+          <span class="spec-text">Produced in small batches</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATEMENT BAND ================= -->
+    <section class="statement-band">
+      <div class="statement-divider"></div>
+      <h2 class="statement-title">
+        A marriage of the smokiest single-cask single malts, 
+        <span class="highlight-gold">only from Islay.</span>
+      </h2>
+    </section>
+
+    <div class="section-divider-line"></div>
+
+    <!-- ================= RANGE CAROUSEL ================= -->
+    <section id="range" class="range-section">
+      <div class="section-header">
+        <div class="section-subtitle">Our Seriously Smoky Range</div>
+      </div>
+
+      <div class="carousel-grid">
+        <!-- Bottle Column -->
+        <div class="carousel-bottle-col">
+          <div class="bottle-glow-ambient"></div>
+          <div id="carousel-bottle-glow" class="bottle-glow-active"></div>
+          
+          <!-- Spiral Star Background -->
+          <svg viewBox="0 0 100 100" class="star-svg-bg">
+            <path d="M50 2 L61 39 L98 39 L68 61 L79 98 L50 75 L21 98 L32 61 L2 39 L39 39 Z" fill="none" stroke="#F2C200" stroke-width="0.6"></path>
+          </svg>
+
+          <!-- Smoke Puff Transition Overlay -->
+          <div id="carousel-smoke-puff" class="smoke-puff-overlay"></div>
+
+          <!-- Product Bottle -->
+          <div id="carousel-bottle-container" class="bottle-floating-container">
+            <img id="carousel-bottle-img" src="/assets/prod-original.webp" alt="Big Peat Original" class="carousel-bottle-img">
+          </div>
+        </div>
+
+        <!-- Info Column -->
+        <div class="carousel-info-col">
+          <div id="carousel-ribbon" class="product-ribbon">Original</div>
+          <h1 id="carousel-title" class="product-title">Big Peat</h1>
+          <div id="carousel-subtitle" class="product-subtitle">Original &middot; Small Batch Islay</div>
+          
+          <div class="gold-gradient-line"></div>
+          
+          <p id="carousel-body" class="product-description">
+            Douglas Laing's Big Peat is a feisty Islay character with a sweet side. A small-batch bottling, without colouring or chill-filtration, containing only Islay Malt Whiskies — including Ardbeg, Caol Ila, Bowmore and the elusive Port Ellen, to name but a few.
+          </p>
+          
+          <p id="carousel-italic" class="product-italic">Raw. Coastal. Unapologetically peated.</p>
+          
+          <!-- Stats Row -->
+          <div id="carousel-stats" class="product-stats-row">
+            <!-- Driven by TypeScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="carousel-controls">
+        <button id="carousel-prev-btn" class="nav-control-btn">&lsaquo; Previous</button>
+        <div id="carousel-dots-container" class="carousel-dots">
+          <!-- Driven by TypeScript -->
+        </div>
+        <button id="carousel-next-btn" class="nav-control-btn">Next &rsaquo;</button>
+      </div>
+    </section>
+
+    <div class="section-divider-line"></div>
+
+    <!-- ================= WHO / STORY ================= -->
+    <section class="who-story-section">
+      <!-- Who is Big Peat -->
+      <div class="story-card card-teal">
+        <div class="character-img-wrapper">
+          <div class="character-glow"></div>
+          <img src="/assets/character.png" alt="Big Peat the character" class="character-avatar-img">
+        </div>
+        <div class="story-card-content">
+          <h3 class="story-card-title">Who is Big Peat?</h3>
+          <p class="story-card-text">
+            A feisty Islay character with a sweet side &mdash; a weather-beaten fisherman with a beard full of sea spray and a glint of mischief in his eye. He's never far from the shore, the smoke, or a good dram.
+          </p>
+          <p class="story-card-text">
+            Gruff, generous and gloriously unrefined, he is the spirit of the island made flesh &mdash; and the face on every bottle that bears his name.
+          </p>
+        </div>
+      </div>
+
+      <!-- Our Story -->
+      <div class="story-card card-orange relative-card">
+        <!-- Real Distillery Image -->
+        <div class="story-splash-bg" style="background-image: url('/assets/distillery-splash.png');"></div>
+        <div class="story-splash-overlay"></div>
+        <div class="story-card-content story-card-overlay-text">
+          <div class="story-card-tag">Isle of Islay &middot; Scotland</div>
+          <h3 class="story-card-title">Our Story</h3>
+          <p class="story-card-text text-light">
+            We hand-select the most rugged single malts the island has to offer &mdash; Ardbeg, Caol Ila, Bowmore and beyond &mdash; then blend them into one untamed, smoke-soaked whole. No colouring, no chill filtration.
+          </p>
+          <a href="#" class="story-card-btn">Read More</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider-line"></div>
+
+    <!-- ================= SERVES ================= -->
+    <section id="serves" class="serves-section">
+      <div class="serves-intro">
+        <div class="gold-divider"></div>
+        <h2 class="serves-title">Explore Our<br>Signature<br>Smoky Serves</h2>
+        <p class="serves-desc">
+          Big Peat was born for the glass. Shake him into a Smoky Sour, pack a punch of peat into an Espresso Martini, or keep it neat. There is no wrong answer &mdash; only smoke.
+        </p>
+        <div class="serves-nav-buttons">
+          <button id="cocktail-prev-btn" class="circle-nav-btn" aria-label="Previous cocktail">&lsaquo;</button>
+          <button id="cocktail-next-btn" class="circle-nav-btn" aria-label="Next cocktail">&rsaquo;</button>
+        </div>
+      </div>
+
+      <!-- Cocktails Grid/Scroll -->
+      <div class="cocktails-carousel-wrapper">
+        <div id="cocktail-cards-container" class="cocktails-scroll-container">
+          <!-- Cocktail Card 1 -->
+          <div class="cocktail-card">
+            <div class="cocktail-img-frame">
+              <img src="/assets/cocktail-smokysour.png" alt="Smoky Sour" class="cocktail-photo">
+            </div>
+            <div class="cocktail-name">Smoky Sour</div>
+            <div class="cocktail-ingredients">Lemon, sugar, egg white</div>
+          </div>
+          <!-- Cocktail Card 2 -->
+          <div class="cocktail-card">
+            <div class="cocktail-img-frame">
+              <img src="/assets/cocktail-espresso.png" alt="Espresso Martini" class="cocktail-photo">
+            </div>
+            <div class="cocktail-name">Espresso Martini</div>
+            <div class="cocktail-ingredients">Espresso & coffee liqueur</div>
+          </div>
+          <!-- Cocktail Card 3 -->
+          <div class="cocktail-card">
+            <div class="cocktail-img-frame">
+              <img src="/assets/cocktail-boulevardier.png" alt="Boulevardier" class="cocktail-photo">
+            </div>
+            <div class="cocktail-name">Boulevardier</div>
+            <div class="cocktail-ingredients">Smoke & bittersweet</div>
+          </div>
+          <!-- Cocktail Card 4 -->
+          <div class="cocktail-card">
+            <div class="cocktail-img-frame">
+              <img src="/assets/cocktail-oldfashioned.png" alt="Smoky Old Fashioned" class="cocktail-photo">
+            </div>
+            <div class="cocktail-name">Smoky Old Fashioned</div>
+            <div class="cocktail-ingredients">Sugar, bitters, peat</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AWARDS ================= -->
+    <section id="awards" class="awards-section">
+      <div class="awards-container">
+        <h2 class="awards-title">Our Awards</h2>
+        <p class="awards-desc">
+          A consistently high performer in taste tests and a firm favourite with industry experts, Big Peat’s awards cabinet is brimful of accolades, including <strong class="gold-bold">DOUBLE GOLD</strong> from San Francisco World Spirits Competition and <strong class="gold-bold">MASTER</strong> at the Spirits Business. We’ll drink to that!
+        </p>
+        
+        <!-- Awards Medals (Directly on Background) -->
+        <div class="medals-flex">
+          <div class="medal-item">
+            <div class="medal-graphic-wrapper">
+              <img src="/assets/medal-sf.webp" alt="San Francisco World Spirits — Double Gold" class="medal-img">
+            </div>
+            <span class="medal-label">San Francisco World Spirits &mdash; Double Gold</span>
+          </div>
+          <div class="medal-item">
+            <div class="medal-graphic-wrapper">
+              <img src="/assets/medal-ny.webp" alt="New York Intl Spirits — Gold Winner" class="medal-img">
+            </div>
+            <span class="medal-label">New York Intl Spirits &mdash; Gold Winner</span>
+          </div>
+          <div class="medal-item">
+            <div class="medal-graphic-wrapper">
+              <img src="/assets/medal-asia.webp" alt="The Spirits Business — Master, Asia" class="medal-img">
+            </div>
+            <span class="medal-label">The Spirits Business &mdash; Master, Asia</span>
+          </div>
+          <div class="medal-item">
+            <div class="medal-graphic-wrapper">
+              <img src="/assets/medal-nordic.webp" alt="Nordic Spirits Awards — Gold" class="medal-img">
+            </div>
+            <span class="medal-label">Nordic Spirits Awards &mdash; Gold</span>
+          </div>
+          <div class="medal-item">
+            <div class="medal-graphic-wrapper">
+              <img src="/assets/medal-scotch.webp" alt="The Scotch Whisky Masters — Master" class="medal-img">
+            </div>
+            <span class="medal-label">The Scotch Whisky Masters &mdash; Master</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider-line"></div>
+
+    <!-- ================= WORLD TOUR ================= -->
+    <section id="tour" class="world-tour-section">
+      <div class="tour-avatar-col">
+        <div class="tour-avatar-glow"></div>
+        <img src="/assets/character.png" alt="Big Peat World Tour" class="tour-character-img">
+      </div>
+      <div class="tour-info-col">
+        <div class="tour-tag">World Tour</div>
+        <h2 class="tour-title">He's fled his<br>Hebridean home</h2>
+        <p class="tour-desc">
+          Our seriously smoky pal has travelled the world over. Big Peat's World Tour sees our feisty fisherman visit some of his favourite places, meeting friends old and new, and bottling a special small batch in honour of each.
+        </p>
+      </div>
+      <div class="tour-cta-col">
+        <a href="#" class="tour-see-more-btn">See More</a>
+      </div>
+    </section>
+
+    <!-- ================= NEWS ================= -->
+    <section id="news" class="news-section">
+      <div class="news-container">
+        <div class="news-header-col">
+          <h2 class="news-title">Word on<br>the Island</h2>
+          <p class="news-subtitle">Dispatches from the shore, the still house and the bar.</p>
+          <a href="#" class="news-follow-btn">Follow Us</a>
+        </div>
+        <div class="news-grid">
+          <div class="news-column">
+            <div class="news-date highlighted">14 May</div>
+            <p class="news-text highlighted">New cask-aged Boulevardier lands online &mdash; one of only 450 bottles. Don’t dawdle.</p>
+          </div>
+          <div class="news-column">
+            <div class="news-date">02 May</div>
+            <p class="news-text">Big Peat was spotted, dram in hand, at the Islay Festival. Typical.</p>
+          </div>
+          <div class="news-column">
+            <div class="news-date">21 Apr</div>
+            <p class="news-text">Really Big Peat 4.5L cradle decanter is back in stock. Clear a shelf.</p>
+          </div>
+          <div class="news-column">
+            <div class="news-date">09 Apr</div>
+            <p class="news-text">The 12 Year Old is resting in our fresh coastal warehouses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="main-footer">
+      <div class="footer-grid">
+        <!-- About Column -->
+        <div class="footer-col footer-brand-col">
+          <img src="/assets/logo.png" alt="Big Peat Logo" class="footer-logo">
+          <p class="footer-about-text">
+            A big, sooty, beachy, oceanic and seriously phenolic selection of single malts, distilled only on Scotland's whisky island of Islay.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-icon-btn">f</a>
+            <a href="#" class="social-icon-btn">Instagram</a>
+            <a href="#" class="social-icon-btn">x</a>
+          </div>
+        </div>
+
+        <!-- Links Column -->
+        <div class="footer-col footer-links-col">
+          <h4 class="footer-heading">Explore</h4>
+          <div class="footer-links-list">
+            <a href="#">Shop</a>
+            <a href="#">About</a>
+            <a href="#range">The Range</a>
+            <a href="#tour">Big Peat's World Tour</a>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+
+        <!-- Newsletter Column -->
+        <div class="footer-col footer-newsletter-col">
+          <h4 class="footer-heading">Join the Peat Pack</h4>
+          <p class="footer-newsletter-text">New releases, cask drops and tall tales from big Peat himself.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to the Peat Pack!');">
+            <input type="email" placeholder="Your e-mail" required class="newsletter-input">
+            <button type="submit" class="newsletter-submit-btn">&rarr;</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-container">
+          <span class="copyright-text">&copy; 2026 Douglas Laing. Please enjoy responsibly. All rights reserved.</span>
+          <span class="cask-specs-text">Not chill filtered &middot; Natural colour &middot; 46% ABV</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
